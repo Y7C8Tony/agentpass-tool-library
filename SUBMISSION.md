@@ -174,6 +174,11 @@ node conformance/check_site.mjs https://y7c8tony.github.io/agentpass-tool-librar
   --scripted-only --chrome /tmp/chrome-no-sandbox
 # Result: PASS. The files and the page meet the Stage 1 criteria.
 # The check skipped the real model request (--scripted-only).
+
+node <path-to-agentic-web>/skills/agentify-website/scripts/check_partner.mjs \
+  https://y7c8tony.github.io/agentpass-tool-library/agentpass_library
+# OK: https://y7c8tony.github.io/agentpass-tool-library/agentpass_library
+# can be called from other sites.
 ```
 
 Manual Chromium checks with the development mock model:
