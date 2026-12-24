@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "agentpass_library"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

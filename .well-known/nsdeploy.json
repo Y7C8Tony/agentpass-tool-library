@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentpass_library",
+      "front_man": "agentpass_concierge",
+      "aliases": [
+        "agentpass_library",
+        "agentpass_concierge"
+      ],
+      "url": "agentpass_library"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

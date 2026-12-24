@@ -1,0 +1,11 @@
+{
+  "name": "agentpass-tool-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A trust-first neighborhood tool library for the Open Agentic Web Challenge.",
+  "scripts": {
+    "test": "node --test tests/agentified.test.mjs",
+    "mock:llm": "node dev/mock_llm.mjs"
+  }
+}

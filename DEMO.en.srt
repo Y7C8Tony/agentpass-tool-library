@@ -1,0 +1,46 @@
+1
+00:00:00,000 --> 00:00:07,000
+Hi, I'm [YOUR NAME]. This is AgentPass Tool Library,
+a trust-first agentic website for the Open Agentic Web Challenge.
+
+2
+00:00:07,000 --> 00:00:18,000
+The idea is simple: let an AI agent help with an ordinary task —
+borrowing a neighborhood tool — without hiding what it can see,
+what it can change, or when it needs your permission.
+
+3
+00:00:18,000 --> 00:00:30,000
+The site publishes an open agent manifest and runs two agents in the browser:
+a concierge that reads the shelf and edits a shortlist,
+and a separate hold steward that owns holds and cancellations.
+
+4
+00:00:30,000 --> 00:00:45,000
+I ask what's on the shelf.
+The concierge answers from the page's real data.
+The trust card shows the four actions.
+Reads and shortlist changes are reversible.
+Holds and cancellations are irreversible,
+so the browser stops and asks me first.
+
+5
+00:00:45,000 --> 00:00:58,000
+I ask for a hold.
+The concierge hands the request to the hold steward.
+The browser shows the tool, pickup day, name, and deposit.
+I approve; the hold appears, the tool leaves the shelf,
+and the audit trail records it.
+
+6
+00:00:58,000 --> 00:01:13,000
+Other agent sites can read the public catalog and policies
+through the public bridge —
+but never my shortlist, holds, name, or audit trail.
+
+7
+00:01:13,000 --> 00:01:25,000
+AgentPass is a small demo, but it points at the bigger idea:
+the agentic web needs open manifests, clear permissions,
+and human approval as product features.
+Thank you.

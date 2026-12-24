@@ -1,0 +1,82 @@
+{
+  "brand": "AgentPass Tool Library Assistant",
+  "networks": [
+    {
+      "name": "agentpass_library",
+      "front_man": "agentpass_concierge",
+      "hocon": "./agentpass_library.network.json",
+      "description": "Ask what's on the shelf, shortlist tools, and request or cancel a simulated hold.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "trust"
+      ],
+      "sample_queries": [
+        "Which tools can I borrow today, and what deposits do they need?",
+        "Shortlist the 6 ft step ladder for me.",
+        "Hold the cordless drill for me tomorrow. My name is Alex Rivera.",
+        "What does the trust card say other agents can see?",
+        "Can I pay the deposit online and pick up at 9 am?",
+        "Is the instant camera available this weekend?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner sites are called. Page-local actions and the public bridge only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentpass_library",
+    "front_man": "agentpass_concierge",
+    "available": false,
+    "reason": "Static bundle. The public bridge shares a read; there is no MCP facade."
+  },
+  "theme": {
+    "primary": "#0f5a45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentpass_library",
+        "front_man": "agentpass_concierge",
+        "aliases": [
+          "agentpass_library",
+          "agentpass_concierge"
+        ],
+        "url": "agentpass_library"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_library_state",
+      "update_shortlist",
+      "place_hold",
+      "cancel_hold"
+    ]
+  }
+}

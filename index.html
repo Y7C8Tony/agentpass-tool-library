@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AgentPass Tool Library: a neighborhood tool library with a browser agent, explicit permissions, human approval and an audit trail for the Open Agentic Web.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta property="og:title" content="AgentPass Tool Library">
+    <meta property="og:description" content="Borrow the tool. Keep the trust. A trust-first agentic tool library for the Open Agentic Web Challenge.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="docs/agentpass-home.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>AgentPass Tool Library · Borrow the tool. Keep the trust.</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="AgentPass Tool Library home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="currentColor"/>
+          <path d="M18 46 32 16 46 46" fill="none" stroke="#f7f0e3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 36h16" fill="none" stroke="#f7f0e3" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="48" cy="17" r="5" fill="#e08a3c"/>
+        </svg>
+        <span class="brand-copy"><strong>AgentPass</strong><small>Tool Library</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#shelf">Browse tools</a>
+        <a href="#trust">Trust card</a>
+        <a href="#how">How it works</a>
+        <a class="nav-ask" href="#assistant">Ask the concierge</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Riverside's neighborhood tool library · Demo</p>
+          <h1 id="hero-title"><span class="hero-line">Borrow the tool.</span><br><em>Keep the trust.</em></h1>
+          <p class="lede">Ask an AI concierge what's on the shelf, save a tool, or request a hold — and see exactly what it can do, what it can't, and what needs your approval.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#shelf">Browse the shelf</a>
+            <a class="button button-quiet" href="#trust">Read the trust card</a>
+          </div>
+          <p class="demo-note" id="demo-note">Demo library. Holds are simulated; no payment, no real pickup.</p>
+        </div>
+
+        <aside class="hero-card" aria-label="Permission preview">
+          <div class="pass-card">
+            <div class="pass-top">
+              <span class="pass-label">AGENT PASS</span>
+              <span class="pass-chip">Demo</span>
+            </div>
+            <p class="pass-title">A helper with limits.</p>
+            <p class="pass-sub">The concierge can look, suggest, and ask. You decide what happens next.</p>
+            <ul class="pass-list">
+              <li>
+                <span class="pass-dot read" aria-hidden="true"></span>
+                <span><strong>Read</strong> the shelf</span>
+                <span class="pass-state">Allowed</span>
+              </li>
+              <li>
+                <span class="pass-dot write" aria-hidden="true"></span>
+                <span><strong>Edit</strong> your shortlist</span>
+                <span class="pass-state">Undoable</span>
+              </li>
+              <li>
+                <span class="pass-dot hold" aria-hidden="true"></span>
+                <span><strong>Hold</strong> a tool</span>
+                <span class="pass-state">You approve</span>
+              </li>
+            </ul>
+            <div class="pass-footer">
+              <span>Browser-only agents</span>
+              <a href="agent-manifest.json">Open manifest ↗</a>
+            </div>
+          </div>
+          <div class="hero-proof" aria-label="Project facts">
+            <div><strong>4</strong><span>scoped actions</span></div>
+            <div><strong>2</strong><span>approval gates</span></div>
+            <div><strong>0</strong><span>servers</span></div>
+            <div><strong>1</strong><span>public manifest</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="shelf" class="section" aria-labelledby="shelf-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The shelf</p>
+            <h2 id="shelf-heading">What's in the shed.</h2>
+          </div>
+          <p class="section-note">Six demo tools. Pickup days are today or tomorrow; a hold moves the tool into “Your pass.”</p>
+        </div>
+
+        <div class="workspace">
+          <div class="shelf-column">
+            <div id="tool-grid" class="tool-grid"></div>
+            <noscript>Enable JavaScript to browse the shelf and place a hold.</noscript>
+          </div>
+
+          <aside class="pass-panel" aria-labelledby="pass-heading">
+            <div class="pass-panel-head">
+              <div>
+                <p class="eyebrow">Your pass</p>
+                <h2 id="pass-heading">Saved &amp; held.</h2>
+              </div>
+              <p id="page-status" class="page-status" role="status" hidden></p>
+            </div>
+
+            <section class="panel-block" aria-labelledby="shortlist-heading">
+              <div class="panel-title">
+                <h3 id="shortlist-heading">Shortlist</h3>
+                <span id="shortlist-count" class="panel-count">0 saved</span>
+              </div>
+              <ul id="shortlist-list" class="mini-list"></ul>
+              <p id="shortlist-empty" class="empty-state">Nothing saved yet. Shortlist a tool to compare it later.</p>
+            </section>
+
+            <section class="panel-block" aria-labelledby="holds-heading">
+              <div class="panel-title">
+                <h3 id="holds-heading" tabindex="-1">Active holds</h3>
+                <span id="holds-count" class="panel-count">0 active</span>
+              </div>
+              <ul id="holds-list" class="hold-list"></ul>
+              <p id="holds-empty" class="empty-state">No holds yet. A hold is a simulated reservation in this tab.</p>
+            </section>
+
+            <p class="panel-note">This is a demo. Refreshing the page clears the shortlist, holds, and audit trail.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="how" class="section how-section" aria-labelledby="how-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-heading">Ask like a neighbor. Approve like an owner.</h2>
+          </div>
+          <p class="section-note">A small, inspectable agent layer — not a black box.</p>
+        </div>
+        <ol class="how-grid">
+          <li>
+            <span class="step-number">01</span>
+            <h3>Say what you need.</h3>
+            <p>“What's on the shelf?” “Save the ladder.” “Hold the drill for tomorrow.” The concierge answers from the page's own data.</p>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <h3>The agent reads the real page.</h3>
+            <p>The concierge and a separate hold steward call the same actions the buttons use. Every action is declared in the public manifest and on the trust card.</p>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <h3>You stay the approver.</h3>
+            <p>Holds and cancellations pause for a plain-language confirmation. The audit trail records what happened, and the bridge never exposes your pass.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="trust" class="section" aria-labelledby="trust-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Trust card</p>
+            <h2 id="trust-heading">The concierge's permission slip.</h2>
+          </div>
+          <p class="section-note">Read it before you ask. It is generated from the same action list the agent uses.</p>
+        </div>
+
+        <div class="trust-layout">
+          <article class="trust-card">
+            <div class="trust-card-head">
+              <span class="seal" aria-hidden="true">✓</span>
+              <div>
+                <p class="eyebrow">Public trust card</p>
+                <h3>Two agents. Four actions. Two gates.</h3>
+              </div>
+            </div>
+            <p class="trust-intro">The concierge reads the shelf and edits your shortlist. A separate hold steward owns holds and cancellations. Read means the concierge can look. Write means it can change something you can undo on the page. Irreversible means the browser stops and asks you first.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Action</th>
+                    <th scope="col">Effect</th>
+                    <th scope="col">Your approval</th>
+                    <th scope="col">What it does</th>
+                  </tr>
+                </thead>
+                <tbody id="trust-actions"></tbody>
+              </table>
+            </div>
+            <div class="trust-foot">
+              <span>Network</span><code id="manifest-network">agentpass_library</code>
+              <span>Front agent</span><code id="manifest-agent">agentpass_concierge</code>
+            </div>
+          </article>
+
+          <div class="trust-side">
+            <article class="trust-note">
+              <h3>What other agents can see</h3>
+              <p id="trust-other-agents"></p>
+            </article>
+            <article class="trust-note">
+              <h3>Your model, your key</h3>
+              <p id="trust-model"></p>
+            </article>
+            <article class="trust-note">
+              <h3>What stays in this tab</h3>
+              <p id="trust-site"></p>
+            </article>
+            <article class="trust-links">
+              <h3>Public artifacts</h3>
+              <a href="agent-manifest.json">agent-manifest.json</a>
+              <a href="agentpass_library.network.json">agentpass_library.network.json</a>
+              <a href="bridge/action-bridge.html">Public action bridge</a>
+              <a href="README.md">README</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="audit" class="section audit-section" aria-labelledby="audit-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Audit trail</p>
+            <h2 id="audit-heading">Who did what.</h2>
+          </div>
+          <p class="section-note">Every shortlist change, hold, and cancellation is recorded here. The trail lives in this tab only.</p>
+        </div>
+        <div class="audit-card">
+          <ul id="audit-list" class="audit-list"></ul>
+          <p id="audit-empty" class="empty-state">No actions yet. Toggle a shortlist item or ask the concierge for a hold.</p>
+        </div>
+      </section>
+
+      <section id="assistant" class="section assistant-section" aria-labelledby="assistant-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The concierge</p>
+            <h2 id="assistant-heading">Ask for a hand.</h2>
+          </div>
+          <p class="section-note">Bring your own model key. The agent runs in this browser and calls only the actions on the trust card.</p>
+        </div>
+        <div class="assistant-frame">
+          <p class="assistant-note">Your messages and the page data the concierge reads go to the LLM provider you choose below. Holds and cancellations wait for your approval.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>AgentPass</strong> · A demo neighborhood tool library for the Open Agentic Web Challenge.</p>
+      <p>No real bookings, payments, or tools. Built with the open browser runtime and a public agent manifest.</p>
+    </footer>
+
+    <dialog id="hold-dialog" class="page-dialog" aria-labelledby="hold-dialog-title">
+      <form id="hold-form" class="dialog-body">
+        <p class="eyebrow">Simulated hold</p>
+        <h2 id="hold-dialog-title">Put it on your pass.</h2>
+        <p class="dialog-lede">This is a demo. No deposit is charged now, and nothing leaves this tab.</p>
+        <div class="dialog-summary">
+          <strong id="hold-tool-name"></strong>
+          <span id="hold-tool-meta"></span>
+        </div>
+        <label for="hold-day">Pickup day</label>
+        <select id="hold-day" name="pickupDay"></select>
+        <label for="hold-name">Name for the hold</label>
+        <input id="hold-name" name="visitorName" autocomplete="name" maxlength="60" required>
+        <p id="hold-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="hold-cancel" type="button" class="button button-quiet">Keep browsing</button>
+          <button type="submit" class="button button-primary">Place hold</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="cancel-dialog" class="page-dialog" aria-labelledby="cancel-dialog-title">
+      <form id="cancel-form" class="dialog-body">
+        <p class="eyebrow">Release a hold</p>
+        <h2 id="cancel-dialog-title">Let the tool go?</h2>
+        <p class="dialog-lede">This returns the tool to the shelf. The audit trail keeps a record of the cancellation.</p>
+        <div class="dialog-summary">
+          <strong id="cancel-tool-name"></strong>
+          <span id="cancel-meta"></span>
+        </div>
+        <p id="cancel-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="cancel-close" type="button" class="button button-quiet">Keep hold</button>
+          <button type="submit" class="button button-primary">Cancel hold</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
