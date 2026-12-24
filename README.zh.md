@@ -50,6 +50,14 @@ https://y7c8tony.github.io/agentpass-tool-library/
 
 可以注册比赛给的 Otari credits，或者用已有的 OpenAI / OpenRouter / Google / Anthropic 等 key。
 
+## 模型 key 怎么拿
+
+- **Otari（比赛默认）**：先在 https://cognizant-agenticweb.devpost.com/ 注册比赛，按 Devpost
+  邮件或活动页里的说明领取 Otari credits，再在 Otari 账号里创建一个低额度 API key。
+- **已有 key**：OpenAI、OpenRouter、Google AI Studio、Anthropic 等都可以，在站点
+  **⚙ AI model settings** 里选择服务商并粘贴。
+- **不要**把 key 发在聊天里。如果选“我来录屏”，再商量用本机文件或本机输入页传入。
+
 本地 mock 模型用于测试，不能用于最终提交。本地服务需要重新启动：
 
 ```shell
