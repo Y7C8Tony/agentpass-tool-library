@@ -1,5 +1,8 @@
 # AgentPass Tool Library — 中文验收说明
 
+**公网地址（已上线）：** https://y7c8tony.github.io/agentpass-tool-library/  
+**代码仓库：** https://github.com/Y7C8Tony/agentpass-tool-library
+
 ## 现在做到哪一步
 
 **本地版本已经做完，可以在手机浏览器打开：**
@@ -7,6 +10,8 @@
 ```
 http://127.0.0.1:8080/
 ```
+
+公网版本也已上线：https://y7c8tony.github.io/agentpass-tool-library/
 
 这是一个社区工具借用站，名字叫 **AgentPass Tool Library**。页面、Agent 网络、公开 manifest、
 确认弹窗、信任卡、审计记录、手机端适配都已经做好。

@@ -9,11 +9,11 @@
 | --- | --- |
 | Project name | **AgentPass Tool Library** |
 | Tagline | A trust-first neighborhood tool library where agents can help — and you stay the approver. |
-| Live site | `[LIVE_URL]` |
-| Network URL | `[LIVE_URL]/agentpass_library` |
-| Code repository | `[GITHUB_URL]` |
+| Live site | https://y7c8tony.github.io/agentpass-tool-library/ |
+| Network URL | https://y7c8tony.github.io/agentpass-tool-library/agentpass_library |
+| Code repository | https://github.com/Y7C8Tony/agentpass-tool-library |
 | Demo video | `[YOUTUBE_URL]` |
-| Team | `[YOUR NAME]` (solo) |
+| Team | Y7C8Tony (solo) |
 | Built with | HTML, CSS, JavaScript, Node.js, Open Agentic Web browser runtime, Neuro SAN HOCON, Otari BYOK, static hosting |
 | Otari account email | `[OTARI_EMAIL]` |
 | Otari feedback | `[OTARI_FEEDBACK]` |
@@ -136,7 +136,7 @@ Otari · static hosting
 
 ## Try it
 
-1. Open the live site: `[LIVE_URL]`
+1. Open the live site: https://y7c8tony.github.io/agentpass-tool-library/
 2. Scroll to **Ask for a hand**.
 3. Open **⚙ AI model settings**, add your provider key, and choose **Save and start**.
 4. Ask: “What is on the shelf?”
@@ -168,6 +168,12 @@ node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site --scripted-o
   --chrome /tmp/chrome-no-sandbox
 # Result: PASS. The files and the page meet the Stage 1 criteria.
 # The check skipped the real model request (--scripted-only).
+
+# Same check against the live HTTPS site:
+node conformance/check_site.mjs https://y7c8tony.github.io/agentpass-tool-library/ \
+  --scripted-only --chrome /tmp/chrome-no-sandbox
+# Result: PASS. The files and the page meet the Stage 1 criteria.
+# The check skipped the real model request (--scripted-only).
 ```
 
 Manual Chromium checks with the development mock model:
@@ -182,9 +188,9 @@ Manual Chromium checks with the development mock model:
 
 ## Submission checklist
 
-- [ ] Replace `[YOUR NAME]`, `[LIVE_URL]`, `[GITHUB_URL]`, and `[YOUTUBE_URL]`.
-- [ ] Deploy the static site over HTTPS.
-- [ ] Verify the live manifest, network, and bridge URLs.
+- [x] Deploy the static site over HTTPS.
+- [x] Verify the live manifest, network, and bridge URLs.
+- [ ] Replace `[YOUR NAME]` in the video script and `[YOUTUBE_URL]` in this file.
 - [ ] Record the demo in a real browser with a real model provider (not the mock).
 - [ ] Record the entrant’s own explanation; do not use an AI voice.
 - [ ] Upload the video to YouTube and make it public.

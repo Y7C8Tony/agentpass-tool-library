@@ -2,6 +2,10 @@
 
 > **Borrow the tool. Keep the trust.**
 
+**Live site:** <https://y7c8tony.github.io/agentpass-tool-library/>  
+**Repository:** <https://github.com/Y7C8Tony/agentpass-tool-library>  
+**Network URL:** <https://y7c8tony.github.io/agentpass-tool-library/agentpass_library>
+
 AgentPass is a small, complete agentic website for a neighborhood tool library, built for the
 **Open Agentic Web Challenge**. It shows how a browser agent can help a visitor find and borrow
 a tool while keeping permissions, human approval, and an audit trail visible.
@@ -149,6 +153,10 @@ The official Stage 1 conformance checker was also run locally against the files 
 The file checks and page check pass with the scripted model; the real-model request was skipped
 because no provider key was available in the build environment. See
 [`SUBMISSION.md`](SUBMISSION.md) for the verification log and submission copy.
+
+The same check was run against the live HTTPS site and **passed** (files and page, scripted
+model; the real-model request was skipped). The live manifest, network, discovery files, and
+bridge all return `200` with `Access-Control-Allow-Origin: *`.
 
 ## Rebuild the network
 
