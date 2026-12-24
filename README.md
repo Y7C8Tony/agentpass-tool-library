@@ -21,6 +21,8 @@ agentic web’s hard part: an agent can propose an action, but it cannot silentl
 
 ![AgentPass trust card](docs/agentpass-trust.png)
 
+![AgentPass hold approval dialog](docs/agentpass-hold-final.png)
+
 ## What you can do
 
 - Browse six demo tools, their deposits, condition, and pickup windows.

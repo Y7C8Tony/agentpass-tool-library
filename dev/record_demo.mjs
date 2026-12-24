@@ -14,12 +14,24 @@ const playwrightModule = process.env.PLAYWRIGHT_MODULE || "playwright";
 const { chromium } = await import(playwrightModule);
 const chromePath = process.env.CHROME_PATH || undefined;
 const siteUrl = process.env.DEMO_SITE_URL || "http://127.0.0.1:8080/";
-const providerUrl = process.env.DEMO_PROVIDER_URL || "http://127.0.0.1:8099/v1";
-const model = process.env.DEMO_MODEL || "mock-model";
-const apiKey = process.env.DEMO_KEY_FILE
+let providerUrl = process.env.DEMO_PROVIDER_URL || "http://127.0.0.1:8099/v1";
+let model = process.env.DEMO_MODEL || "mock-model";
+let apiKey = process.env.DEMO_KEY_FILE
   ? (await readFile(process.env.DEMO_KEY_FILE, "utf8")).trim()
   : process.env.DEMO_KEY || "test-key";
+const configPath = process.env.DEMO_CONFIG || ".demo-provider.json";
+try {
+  const config = JSON.parse(await readFile(configPath, "utf8"));
+  if (config.key) {
+    apiKey = String(config.key).trim();
+    providerUrl = String(config.providerUrl || providerUrl).trim();
+    model = String(config.model || model).trim();
+  }
+} catch {
+  // No local config; use environment variables or the mock defaults.
+}
 const label = process.env.DEMO_LABEL || "preview";
+const pace = Number(process.env.DEMO_PACE || 1);
 const outDir = path.resolve("dev/video");
 await mkdir(outDir, { recursive: true });
 
@@ -53,7 +65,8 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 await page.goto(siteUrl, {waitUntil: "domcontentloaded"});
-await page.waitForTimeout(1200);
+const wait = (milliseconds) => page.waitForTimeout(milliseconds * pace);
+await wait(1200);
 
 const answerCount = () => page.evaluate(() => [...document.querySelectorAll("#ns-msgs .ns-msg.bot")]
   .filter((element) => !element.classList.contains("ns-turn-status")
@@ -69,24 +82,24 @@ const waitForNextAnswer = async (before, timeout = 90000) => {
       && !element.classList.contains("ns-linker")
       && element.innerText.trim().length > 0)
     .length > count, before, {timeout});
-  await page.waitForTimeout(2200);
+  await wait(2200);
 };
 
 // Hero.
 await page.evaluate(() => window.scrollTo({top: 0, behavior: "auto"}));
-await page.waitForTimeout(3000);
+await wait(3000);
 
 // Shelf.
 await page.locator('nav a[href="#shelf"]').click();
-await page.waitForTimeout(3800);
+await wait(3800);
 
 // Trust card.
 await page.locator('nav a[href="#trust"]').click();
-await page.waitForTimeout(4800);
+await wait(4800);
 
 // Assistant.
 await page.locator('nav a[href="#assistant"]').click();
-await page.waitForTimeout(2000);
+await wait(2000);
 const beforeShelfQuestion = await answerCount();
 await page.fill("#ns-input", "What is on the shelf?");
 await page.locator("#ns-input").press("Enter");
@@ -94,28 +107,28 @@ await waitForNextAnswer(beforeShelfQuestion);
 
 // Trust card again, while the voice explains the action ledger.
 await page.locator('nav a[href="#trust"]').click();
-await page.waitForTimeout(4200);
+await wait(4200);
 await page.locator('nav a[href="#assistant"]').click();
-await page.waitForTimeout(1800);
+await wait(1800);
 
 // Hold.
 const beforeHold = await answerCount();
 await page.fill("#ns-input", "Hold the cordless drill for me tomorrow. My name is Alex Rivera.");
 await page.locator("#ns-input").press("Enter");
 await page.waitForSelector("dialog.assistant-review", {timeout: 90000});
-await page.waitForTimeout(2600);
+await wait(2600);
 await page.screenshot({path: `docs/agentpass-hold-${label}.png`});
 await page.getByRole("button", {name: "Place the hold"}).click();
 await page.waitForFunction(() => document.querySelector("#holds-count")?.textContent.includes("1 active"), null, {timeout: 60000});
 await waitForNextAnswer(beforeHold).catch(() => {});
-await page.waitForTimeout(2600);
+await wait(2600);
 
 // Show the hold and the audit trail.
 await page.evaluate(() => window.scrollTo({top: 0, behavior: "auto"}));
 await page.locator('nav a[href="#shelf"]').click();
-await page.waitForTimeout(3600);
+await wait(3600);
 await page.evaluate(() => document.querySelector("#audit")?.scrollIntoView({behavior: "smooth"}));
-await page.waitForTimeout(3600);
+await wait(3600);
 
 const video = page.video();
 await context.close();

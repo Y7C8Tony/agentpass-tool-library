@@ -8,7 +8,8 @@ Target length: **90–110 seconds** (the limit is 2 minutes). Use a real model p
 final recording, not the development mock.
 
 Plain teleprompter copy: [`DEMO_TELEPROMPTER.txt`](DEMO_TELEPROMPTER.txt). English subtitle
-track: [`DEMO.en.srt`](DEMO.en.srt).
+track: [`DEMO.en.srt`](DEMO.en.srt). Chinese teleprompter:
+[`DEMO_TELEPROMPTER.zh.txt`](DEMO_TELEPROMPTER.zh.txt).
 
 ## English voiceover
 

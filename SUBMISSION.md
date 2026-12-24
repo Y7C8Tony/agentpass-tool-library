@@ -108,6 +108,10 @@ prompts.
 - The page sets a restrictive CSP and still passes the official page check with the runtime and
   mock provider.
 - No API key is committed; no secret is in the public files.
+- A real-model pass with DeepSeek (`deepseek-flash`) through BYOK on the live site completed the
+  shelf read, the two-agent hold handoff, the browser confirmation, and the audit record. The
+  final screen track was recorded with that real model. The temporary key file was deleted after
+  recording.
 
 ## What I learned
 
@@ -190,6 +194,14 @@ Manual Chromium checks with the development mock model:
 - manual shortlist/hold/cancel dialogs use the same page operations;
 - 0 page errors. The only console noise is the runtime’s expected provider-origin
   `agent-manifest.json` 404 and the browser’s password-field notice.
+
+Manual real-model check on the live HTTPS site with DeepSeek (`deepseek-flash`, BYOK):
+
+- “What is on the shelf?” returned the real catalog from `get_library_state`.
+- “Hold the cordless drill for me tomorrow. My name is Alex Rivera.” handoff to the hold
+  steward, opened the browser approval dialog, created the hold after approval, and wrote the
+  audit row.
+- The provider badge showed `real LLM (deepseek-flash)`.
 
 ## Submission checklist
 
